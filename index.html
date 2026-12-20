@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>شركة واحة الشمال | لاستيراد الأعلاف والحبوب والمستلزمات والآلات الزراعية</title>
 
-  <!-- Google Fonts: Amiri (Editorial Serif for Arabic) + Cairo (Clean, Warm Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -13,24 +12,19 @@
     rel="stylesheet"
   />
 
-  <!-- GSAP & ScrollTrigger -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 
   <style>
-    /* ----------------------------------------------------
-       DESIGN TOKENS — Grounded, Warm, Libyan Agricultural Heritage
-       Emotional Target: راسخة / Grounded & Trustworthy
-       ---------------------------------------------------- */
     :root {
-      --anchor-forest: #243b28;      /* Deep olive-forest green */
-      --anchor-dark: #162118;        /* Never pure #000000 */
-      --accent-wheat: #b3833e;       /* Harvest wheat amber */
-      --bg-paper: #f6f2ea;           /* Warm parchment background (never pure white) */
-      --bg-surface: #ece6d9;         /* Subtle secondary surface */
-      --text-main: #1d221c;          /* Rich earthy charcoal */
-      --text-muted: #5a6054;         /* Muted sage-brown */
-      --border-linen: #d4cbb8;       /* Warm natural divider */
+      --anchor-forest: #243b28;
+      --anchor-dark: #162118;
+      --accent-wheat: #b3833e;
+      --bg-paper: #f6f2ea;
+      --bg-surface: #ece6d9;
+      --text-main: #1d221c;
+      --text-muted: #5a6054;
+      --border-linen: #d4cbb8;
 
       --font-display: 'Amiri', serif;
       --font-body: 'Cairo', sans-serif;
@@ -63,7 +57,6 @@
       position: relative;
     }
 
-    /* Subtle tactile paper grain overlay */
     body::before {
       content: "";
       position: fixed;
@@ -74,39 +67,23 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
 
-    img {
-      display: block;
-      max-width: 100%;
-    }
-
-    /* Container */
     .container {
       width: min(1240px, 92%);
       margin-inline: auto;
     }
 
-    /* Hand-drawn wobbly divider */
     .wobbly-divider {
       width: 100%;
       height: 16px;
-      overflow: hidden;
       display: block;
       margin: var(--space-lg) 0;
     }
 
-    /* ----------------------------------------------------
-       INK STAMP BUTTONS
-       ---------------------------------------------------- */
-    .btn-wrap {
-      position: relative;
-      display: inline-block;
-    }
-
+    /* Ink Stamp Button */
+    .btn-wrap { position: relative; display: inline-block; }
     .btn-ink {
       position: relative;
       z-index: 2;
@@ -125,7 +102,6 @@
       cursor: pointer;
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
     }
-
     .btn-wrap::after {
       content: '';
       position: absolute;
@@ -135,28 +111,13 @@
       z-index: 1;
       transition: inset 0.25s ease;
     }
-
     .btn-wrap:hover .btn-ink {
       transform: translate(2px, -2px);
       background-color: var(--anchor-dark);
     }
+    .btn-wrap:hover::after { inset: 6px -6px -6px 6px; }
 
-    .btn-wrap:hover::after {
-      inset: 6px -6px -6px 6px;
-    }
-
-    .btn-outline-ink {
-      background-color: transparent;
-      color: var(--anchor-forest);
-    }
-    .btn-outline-ink:hover {
-      background-color: var(--anchor-forest);
-      color: var(--bg-paper);
-    }
-
-    /* ----------------------------------------------------
-       PRELOADER (Warm editorial curtain)
-       ---------------------------------------------------- */
+    /* Preloader */
     #preloader {
       position: fixed;
       inset: 0;
@@ -169,29 +130,27 @@
       justify-content: center;
       gap: 16px;
     }
-    #preloader .loader-line {
+    .loader-line {
       width: 160px;
       height: 1.5px;
       background: rgba(246, 242, 234, 0.2);
       position: relative;
       overflow: hidden;
     }
-    #preloader .loader-line::after {
+    .loader-line::after {
       content: '';
       position: absolute;
       inset: 0;
       background: var(--accent-wheat);
       transform-origin: right;
-      animation: loadLine 1.1s ease-in-out forwards;
+      animation: loadLine 1.05s ease-in-out forwards;
     }
     @keyframes loadLine {
       0% { transform: scaleX(0); }
       100% { transform: scaleX(1); }
     }
 
-    /* ----------------------------------------------------
-       NAVIGATION
-       ---------------------------------------------------- */
+    /* Navigation */
     .navbar {
       position: sticky;
       top: 0;
@@ -201,27 +160,19 @@
       border-bottom: 1px solid var(--border-linen);
       padding: 16px 0;
     }
-
     .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 24px;
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
+    .brand { display: flex; align-items: center; gap: 16px; }
     .brand-logo {
       width: 56px;
       height: 56px;
       object-fit: contain;
       border-radius: 4px;
     }
-
     .brand-text strong {
       display: block;
       font-family: var(--font-display);
@@ -229,12 +180,7 @@
       line-height: 1.1;
       color: var(--anchor-dark);
     }
-
-    .brand-text span {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      letter-spacing: 0.3px;
-    }
+    .brand-text span { font-size: 0.78rem; color: var(--text-muted); }
 
     .nav-links {
       display: flex;
@@ -242,30 +188,7 @@
       gap: 32px;
       list-style: none;
     }
-
-    .nav-links a {
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: var(--text-main);
-      position: relative;
-      padding-bottom: 4px;
-    }
-
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      width: 0%;
-      height: 1.5px;
-      background: var(--accent-wheat);
-      transition: width 0.25s ease;
-    }
-
-    .nav-links a:hover::after {
-      width: 100%;
-    }
-
+    .nav-links a { font-weight: 600; font-size: 0.95rem; }
     .nav-cta {
       padding: 10px 20px;
       border: 1.5px solid var(--anchor-forest);
@@ -273,29 +196,17 @@
       font-weight: 700;
       font-size: 0.9rem;
       color: var(--anchor-forest);
-      transition: all 0.2s ease;
     }
+    .nav-cta:hover { background: var(--anchor-forest); color: var(--bg-paper); }
 
-    .nav-cta:hover {
-      background: var(--anchor-forest);
-      color: var(--bg-paper);
-    }
-
-    /* ----------------------------------------------------
-       HERO SECTION — Asymmetric Two-Panel Editorial Split
-       ---------------------------------------------------- */
-    .hero {
-      padding: var(--space-xl) 0 var(--space-2xl);
-      position: relative;
-    }
-
+    /* Hero */
+    .hero { padding: var(--space-xl) 0 var(--space-2xl); }
     .hero-grid {
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
       gap: var(--space-xl);
       align-items: center;
     }
-
     .hero-eyebrow {
       display: inline-flex;
       align-items: center;
@@ -305,70 +216,44 @@
       color: var(--accent-wheat);
       margin-bottom: var(--space-sm);
     }
-
     .hero-eyebrow::before {
       content: '';
       width: 32px;
       height: 1.5px;
       background: var(--accent-wheat);
     }
-
     .hero-title {
       font-family: var(--font-display);
-      font-size: clamp(2.6rem, 4.8vw, 4.25rem);
+      font-size: clamp(2.6rem, 4.8vw, 4.2rem);
       line-height: 1.18;
       color: var(--anchor-dark);
       margin-bottom: var(--space-md);
       font-weight: 700;
     }
-
-    .hero-title em {
-      font-style: italic;
-      color: var(--anchor-forest);
-      font-weight: 400;
-    }
-
+    .hero-title em { font-style: italic; color: var(--anchor-forest); font-weight: 400; }
     .hero-desc {
       font-size: 1.12rem;
       color: var(--text-muted);
       max-width: 540px;
       margin-bottom: var(--space-lg);
     }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); }
 
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: var(--space-md);
-    }
-
-    /* Visual Panel with Human Imperfection Stamp */
-    .hero-media {
-      position: relative;
-    }
-
+    .hero-media { position: relative; }
     .hero-img-frame {
-      position: relative;
       border-radius: 4px;
       overflow: hidden;
       aspect-ratio: 4 / 5;
       background: var(--anchor-dark);
       border: 1px solid var(--border-linen);
     }
-
     .hero-img-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: brightness(0.84) saturate(0.88);
-      transition: transform 0.8s ease;
+      filter: brightness(0.86) saturate(0.88);
     }
 
-    .hero-img-frame:hover img {
-      transform: scale(1.03);
-    }
-
-    /* The signature human imperfection: rotated heritage seal */
     .heritage-stamp {
       position: absolute;
       bottom: -24px;
@@ -388,14 +273,12 @@
       box-shadow: 0 12px 32px rgba(22, 33, 24, 0.08);
       z-index: 4;
     }
-
     .heritage-stamp strong {
       font-family: var(--font-display);
       font-size: 1.35rem;
       color: var(--anchor-forest);
       line-height: 1.1;
     }
-
     .heritage-stamp span {
       font-size: 0.72rem;
       font-weight: 600;
@@ -403,13 +286,8 @@
       margin-top: 4px;
     }
 
-    /* ----------------------------------------------------
-       PILLARS / PRODUCTS SECTION (Editorial Grid)
-       ---------------------------------------------------- */
-    .section {
-      padding: var(--space-2xl) 0;
-    }
-
+    /* Catalog */
+    .section { padding: var(--space-2xl) 0; }
     .section-header {
       display: flex;
       flex-wrap: wrap;
@@ -420,26 +298,18 @@
       padding-bottom: var(--space-md);
       border-bottom: 1px solid var(--border-linen);
     }
-
     .section-title {
       font-family: var(--font-display);
       font-size: clamp(2rem, 3.2vw, 3rem);
       color: var(--anchor-dark);
-      line-height: 1.2;
     }
-
-    .section-subtitle {
-      max-width: 460px;
-      color: var(--text-muted);
-      font-size: 1rem;
-    }
+    .section-subtitle { max-width: 460px; color: var(--text-muted); }
 
     .catalog-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: var(--space-lg);
     }
-
     .catalog-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-linen);
@@ -447,32 +317,18 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.3s ease;
     }
-
-    .catalog-card:hover {
-      transform: translateY(-4px);
-    }
-
     .catalog-img {
       aspect-ratio: 16 / 10;
       overflow: hidden;
       background: var(--anchor-dark);
-      position: relative;
     }
-
     .catalog-img img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: brightness(0.88) saturate(0.85);
-      transition: transform 0.6s ease;
+      filter: brightness(0.9) saturate(0.86);
     }
-
-    .catalog-card:hover .catalog-img img {
-      transform: scale(1.04);
-    }
-
     .catalog-body {
       padding: var(--space-md) var(--space-md) var(--space-lg);
       flex: 1;
@@ -480,61 +336,40 @@
       flex-direction: column;
       justify-content: space-between;
     }
-
     .catalog-num {
       font-family: var(--font-display);
-      font-size: 1rem;
       color: var(--accent-wheat);
       font-weight: 700;
       margin-bottom: 8px;
       display: block;
     }
-
     .catalog-body h3 {
       font-family: var(--font-display);
       font-size: 1.75rem;
       color: var(--anchor-dark);
       margin-bottom: 12px;
     }
-
-    .catalog-body p {
-      color: var(--text-muted);
-      font-size: 0.98rem;
-      margin-bottom: var(--space-md);
-    }
-
+    .catalog-body p { color: var(--text-muted); margin-bottom: var(--space-md); }
     .catalog-link {
       font-weight: 700;
       font-size: 0.92rem;
       color: var(--anchor-forest);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
       border-bottom: 1px solid var(--border-linen);
       padding-bottom: 4px;
       align-self: flex-start;
     }
 
-    .catalog-link:hover {
-      border-color: var(--anchor-forest);
-    }
-
-    /* ----------------------------------------------------
-       WHY US — Editorial Manifesto Strip
-       ---------------------------------------------------- */
+    /* Manifesto */
     .manifesto {
       background: var(--anchor-forest);
       color: var(--bg-paper);
       padding: var(--space-2xl) 0;
     }
-
     .manifesto-grid {
       display: grid;
       grid-template-columns: 0.9fr 1.1fr;
       gap: var(--space-xl);
-      align-items: start;
     }
-
     .manifesto-quote {
       font-family: var(--font-display);
       font-size: clamp(1.85rem, 2.8vw, 2.6rem);
@@ -542,90 +377,50 @@
       font-style: italic;
       color: #f0e6d2;
     }
-
-    .manifesto-list {
-      display: grid;
-      gap: var(--space-md);
-    }
-
+    .manifesto-list { display: grid; gap: var(--space-md); }
     .manifesto-item {
       border-top: 1px solid rgba(246, 242, 234, 0.18);
       padding-top: var(--space-md);
     }
-
     .manifesto-item h4 {
       font-family: var(--font-display);
       font-size: 1.45rem;
       margin-bottom: 6px;
       color: var(--accent-wheat);
     }
+    .manifesto-item p { color: rgba(246, 242, 234, 0.84); }
 
-    .manifesto-item p {
-      color: rgba(246, 242, 234, 0.82);
-      font-size: 0.98rem;
-    }
-
-    /* ----------------------------------------------------
-       CONTACT & MAP — Split Paper Form & Direct Channels
-       ---------------------------------------------------- */
+    /* Contact & Map */
     .contact-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: var(--space-xl);
       align-items: start;
     }
-
-    .contact-details {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-md);
-    }
-
-    .contact-row {
-      padding-bottom: var(--space-sm);
-      border-bottom: 1px dashed var(--border-linen);
-    }
-
-    .contact-label {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--accent-wheat);
-      display: block;
-      margin-bottom: 4px;
-    }
-
+    .contact-details { display: flex; flex-direction: column; gap: var(--space-md); }
+    .contact-row { padding-bottom: var(--space-sm); border-bottom: 1px dashed var(--border-linen); }
+    .contact-label { font-size: 0.82rem; font-weight: 700; color: var(--accent-wheat); display: block; }
     .contact-value {
       font-family: var(--font-display);
       font-size: 1.5rem;
       color: var(--anchor-dark);
       direction: ltr;
       display: inline-block;
-      transition: color 0.2s ease;
     }
 
-    .contact-value:hover {
-      color: var(--anchor-forest);
-    }
-
-    /* Paper Form Principle */
     .paper-form {
       background: var(--bg-surface);
       padding: var(--space-lg);
       border: 1px solid var(--border-linen);
       border-radius: 4px;
     }
-
     .paper-form h3 {
       font-family: var(--font-display);
       font-size: 1.8rem;
       color: var(--anchor-dark);
       margin-bottom: var(--space-md);
     }
-
-    .form-group {
-      margin-bottom: 24px;
-    }
-
+    .form-group { margin-bottom: 24px; }
     .form-group label {
       display: block;
       font-size: 0.88rem;
@@ -633,7 +428,6 @@
       color: var(--text-muted);
       margin-bottom: 8px;
     }
-
     .form-group input,
     .form-group textarea {
       width: 100%;
@@ -644,9 +438,7 @@
       font-family: var(--font-body);
       font-size: 1rem;
       color: var(--anchor-dark);
-      transition: border-color 0.2s ease;
     }
-
     .form-group input:focus,
     .form-group textarea:focus {
       outline: none;
@@ -661,7 +453,6 @@
       height: 380px;
       background: var(--bg-surface);
     }
-
     .map-frame iframe {
       width: 100%;
       height: 100%;
@@ -669,16 +460,12 @@
       filter: sepia(12%) contrast(98%);
     }
 
-    /* ----------------------------------------------------
-       FOOTER
-       ---------------------------------------------------- */
     footer {
       border-top: 1px solid var(--border-linen);
       padding: var(--space-lg) 0;
       color: var(--text-muted);
       font-size: 0.9rem;
     }
-
     .footer-inner {
       display: flex;
       flex-wrap: wrap;
@@ -687,7 +474,6 @@
       gap: var(--space-sm);
     }
 
-    /* Floating WhatsApp direct link */
     .wa-float {
       position: fixed;
       bottom: 24px;
@@ -700,46 +486,23 @@
       border: 1.5px solid var(--accent-wheat);
       font-weight: 700;
       font-size: 0.92rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
       box-shadow: 0 8px 24px rgba(22, 33, 24, 0.2);
-      transition: transform 0.2s ease;
     }
 
-    .wa-float:hover {
-      transform: translateY(-2px);
-    }
-
-    /* Responsive */
     @media (max-width: 960px) {
-      .hero-grid,
-      .catalog-grid,
-      .manifesto-grid,
-      .contact-grid {
-        grid-template-columns: 1fr;
-      }
-      .nav-links {
-        display: none;
-      }
-      .heritage-stamp {
-        width: 120px;
-        height: 120px;
-        bottom: -16px;
-        right: 12px;
-      }
+      .hero-grid, .catalog-grid, .manifesto-grid, .contact-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .heritage-stamp { width: 120px; height: 120px; bottom: -16px; right: 12px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Preloader -->
   <div id="preloader">
     <div style="font-family: var(--font-display); font-size: 1.6rem;">شركة واحة الشمال</div>
     <div class="loader-line"></div>
   </div>
 
-  <!-- Navigation -->
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#" class="brand">
@@ -762,7 +525,6 @@
     </div>
   </header>
 
-  <!-- Hero Section -->
   <main>
     <section class="hero">
       <div class="container hero-grid">
@@ -790,8 +552,8 @@
         <div class="hero-media reveal">
           <div class="hero-img-frame">
             <img
-              src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=85"
-              alt="حقول زراعية ذهبية عند الشروق"
+              src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcT3V2A11XaDBCRLarrW-wCLnQv93OvbEPL-LN3O7nhtIDHCZ_7sinU_FyJDVeMySRlCTiub2ODMFzKs1zg"
+              alt="حقول قمح ذهبية عند الشروق"
             />
           </div>
           <div class="heritage-stamp">
@@ -802,14 +564,12 @@
       </div>
     </section>
 
-    <!-- Hand-drawn divider -->
     <div class="container">
       <svg class="wobbly-divider" viewBox="0 0 1200 16" preserveAspectRatio="none" fill="none">
         <path d="M0 8 Q 150 2, 300 9 T 600 7 T 900 10 T 1200 8" stroke="#d4cbb8" stroke-width="1.5" />
       </svg>
     </div>
 
-    <!-- Catalog / Sectors Section -->
     <section id="catalog" class="section">
       <div class="container">
         <div class="section-header reveal">
@@ -820,12 +580,11 @@
         </div>
 
         <div class="catalog-grid">
-          <!-- Card 1 -->
           <article class="catalog-card reveal">
             <div class="catalog-img">
               <img
-                src="https://images.unsplash.com/photo-1595841696677-6489ff3f8cd1?auto=format&fit=crop&w=900&q=80"
-                alt="الأعلاف الحيوانية"
+                src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcRycigzVZMAkQvOiDJubWpZggGKE_jr9cyPWcDuCWU2LJUENg8Y1klrXg2zJLhzP5Jl06WCjWjNhAuto8c"
+                alt="أعلاف حيوانية مركّزة في أكياس"
               />
             </div>
             <div class="catalog-body">
@@ -840,12 +599,11 @@
             </div>
           </article>
 
-          <!-- Card 2 -->
           <article class="catalog-card reveal">
             <div class="catalog-img">
               <img
-                src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=900&q=80"
-                alt="الحبوب الزراعية"
+                src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcSYvvgEw9p3yAhpANtv7aUXBkHNcvm2slt0FOxtValg9cPZEBzZqh2VURXnD8ocBG1W2Rw8Rs-1vPjtay0"
+                alt="حبوب الشعير والقمح في أكياس زراعية"
               />
             </div>
             <div class="catalog-body">
@@ -860,12 +618,11 @@
             </div>
           </article>
 
-          <!-- Card 3 -->
           <article class="catalog-card reveal">
             <div class="catalog-img">
               <img
-                src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=900&q=80"
-                alt="الآلات والمعدات الزراعية"
+                src="https://www.gengjiaagri.com/wp-content/uploads/2026/01/Tractor-with-multiple-agricultural-attachments-and-implements-scaled.webp"
+                alt="جرارات وآلات زراعية في المزرعة"
               />
             </div>
             <div class="catalog-body">
@@ -880,12 +637,11 @@
             </div>
           </article>
 
-          <!-- Card 4 -->
           <article class="catalog-card reveal">
             <div class="catalog-img">
               <img
-                src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=900&q=80"
-                alt="المستلزمات الزراعية"
+                src="https://almardia.qa/wp-content/uploads/2022/11/%D8%A7%D9%84%D8%AB%D8%B1%D9%88%D8%A9-%D8%A7%D9%84%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D9%8A%D8%A9-scaled.jpg"
+                alt="مزرعة مواشي وتغذية زراعية"
               />
             </div>
             <div class="catalog-body">
@@ -903,7 +659,6 @@
       </div>
     </section>
 
-    <!-- Manifesto Band -->
     <section id="manifesto" class="manifesto">
       <div class="container manifesto-grid">
         <div class="manifesto-quote reveal">
@@ -929,7 +684,6 @@
       </div>
     </section>
 
-    <!-- Contact & Location Section -->
     <section id="contact" class="section">
       <div class="container">
         <div class="section-header reveal">
@@ -940,7 +694,6 @@
         </div>
 
         <div class="contact-grid">
-          <!-- Direct Info -->
           <div class="contact-details reveal">
             <div class="contact-row">
               <span class="contact-label">الهاتف والواتساب الرئيسي</span>
@@ -958,7 +711,6 @@
               <a href="mailto:info@wahatshamal.com.ly" class="contact-value" style="font-size: 1.35rem;">info@wahatshamal.com.ly</a>
             </div>
 
-            <!-- Google Map Embed -->
             <div class="map-frame">
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3364.454243171693!2d14.441742999999999!3d32.514013!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMzLCsDMwJzUwLjUiTiAxNMKwMjYnMzAuMyJF!5e0!3m2!1sar!2sly!4v1797757258964!5m2!1sar!2sly"
@@ -970,7 +722,6 @@
             </div>
           </div>
 
-          <!-- Paper Form -> Sends to WhatsApp -->
           <div class="paper-form reveal">
             <h3>أرسل استفسارك</h3>
             <p style="color: var(--text-muted); margin-bottom: 24px; font-size: 0.95rem;">
@@ -1001,23 +752,19 @@
     </section>
   </main>
 
-  <!-- Footer -->
   <footer>
     <div class="container footer-inner">
       <div>© 2026 شركة واحة الشمال لاستيراد الأعلاف والحبوب والمستلزمات والآلات الزراعية.</div>
-      <div>info@wahatshamal.com.ly</div>
+      <div>info@wahatalshamal.com.ly</div>
     </div>
   </footer>
 
-  <!-- Floating WhatsApp Button -->
   <a href="https://wa.me/218919733769" target="_blank" rel="noopener" class="wa-float">
     واتساب: 0919733769
   </a>
 
-  <!-- GSAP & Interactions -->
   <script>
     window.addEventListener('DOMContentLoaded', () => {
-      // Preloader dismissal
       const preloader = document.getElementById('preloader');
       setTimeout(() => {
         if (window.gsap) {
@@ -1027,10 +774,7 @@
             ease: 'power2.out',
             onComplete: () => preloader.remove()
           });
-
           gsap.registerPlugin(ScrollTrigger);
-
-          // Hero entrance
           gsap.from('.hero .reveal', {
             y: 28,
             opacity: 0,
@@ -1039,36 +783,27 @@
             ease: 'power3.out',
             delay: 0.15
           });
-
-          // Section reveals on scroll
           gsap.utils.toArray('.section .reveal, .manifesto .reveal').forEach((el) => {
             gsap.from(el, {
               y: 24,
               opacity: 0,
               duration: 0.75,
               ease: 'power2.out',
-              scrollTrigger: {
-                trigger: el,
-                start: 'top 86%',
-                once: true
-              }
+              scrollTrigger: { trigger: el, start: 'top 86%', once: true }
             });
           });
         } else {
           preloader.remove();
         }
-      }, 650);
+      }, 600);
 
-      // WhatsApp Form Submission
-      const form = document.getElementById('whatsappForm');
-      form.addEventListener('submit', (e) => {
+      document.getElementById('whatsappForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const name = document.getElementById('name').value.trim();
         const phone = document.getElementById('phone').value.trim();
         const message = document.getElementById('message').value.trim();
         const text = `السلام عليكم ورحمة الله،\nالاسم: ${name}\nرقم الهاتف: ${phone}\nالاستفسار: ${message}`;
-        const url = `https://wa.me/218919733769?text=${encodeURIComponent(text)}`;
-        window.open(url, '_blank', 'noopener');
+        window.open(`https://wa.me/218919733769?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
       });
     });
   </script>
